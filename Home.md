@@ -38,7 +38,7 @@ This examples simply packages the most common one, VMWare, VirtualBox, Quemu/KVM
 While standing in the `archiso` folder, create and add the following:
 
     # mkdir -p ./airootfs/etc/skel
-    # cat <<EOF >> ./airootfs/etc/skel/.zprofile
+    # cat <<\EOF >> ./airootfs/etc/skel/.zprofile
     [[ -z $DISPLAY && $XDG_VTNR -eq 1 ]] && sh -c "startx /usr/bin/archinstall-gui"
     EOF
 
