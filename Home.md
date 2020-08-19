@@ -49,7 +49,7 @@ This is the same setup you'll find on [https://archlinux.life](https://archlinux
 ### Step 5: Enable auto-start of the `archinstall-gui.service`.
 
     # cat <<\EOF >> ./airootfs/root/customize_airootfs.sh
-    systemctl enable archinstall-gui.service
+    systemctl enable archinstall_gui.service
     EOF
 
 This is subject to change soon as `customize_airootfs.sh` is going away.
