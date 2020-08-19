@@ -8,9 +8,9 @@ For a more detailed documentation of the project, see the official [documentatio
 The best thing you can do, is follow the official documentation for [archiso](https://wiki.archlinux.org/index.php/archiso) on Arch Linux Wiki.<br>
 But the gist is this:
 
-    # mkdir -p ./archiso
-    # cd ./archiso
-    # cp -r /usr/share/archiso/configs/releng/* ./
+    $ mkdir -p ./archiso
+    $ cd ./archiso
+    $ cp -r /usr/share/archiso/configs/releng/* ./
 
 ### Step 2: Updated `pacman.conf` in build environment.
 
@@ -37,11 +37,19 @@ This examples simply packages the most common one, VMWare, VirtualBox, Quemu/KVM
 
 While standing in the `archiso` folder, create and add the following:
 
-    # mkdir -p ./airootfs/etc/skel
-    # cat <<\EOF >> ./airootfs/etc/skel/.zprofile
+    $ mkdir -p ./airootfs/etc/skel
+    $ cat <<\EOF >> ./airootfs/etc/skel/.zprofile
     [[ -z $DISPLAY && $XDG_VTNR -eq 1 ]] && sh -c "startx /usr/bin/archinstall-gui"
     EOF
 
 This will auto launch the `archinstall-gui`.<br>
 
 This is the same setup you'll find on [https://archlinux.life](https://archlinux.life/).
+
+### Step 5: Enable auto-start of the `archinstall-gui.service`.
+
+    # cat <<\EOF >> ./airootfs/root/customize_airootfs.sh
+    systemctl enable archinstall-gui.service
+    EOF
+
+This is subject to change soon as `customize_airootfs.sh` is going away.
